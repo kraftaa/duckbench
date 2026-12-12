@@ -12,11 +12,37 @@ The MVP compares the official walking and roller configurations in two suites:
    speed.
 2. **Push resistance:** survival probability as lateral impulse increases.
 
+## Preliminary native-simulation results
+
+DuckBench now contains two reproducible baseline experiments using the official
+public simulator assets pinned at commit
+`a0d6bdcb515a73dbcae72ef6b5d281f18cf5da7d`.
+
+![Commanded versus measured speed](evidence/velocity-baseline/velocity_tracking.svg)
+
+The walking configuration remained almost stationary at commands from 0.10 to
+0.20 m/s, then averaged 0.115 m/s at a 0.25 m/s command. The roller
+configuration moved at every tested command and showed a sharp, poorly tracked
+increase at 0.25 m/s. These are measurements, not yet an explanation of the
+policy behavior.
+
+![Survival probability versus lateral impulse](evidence/push-baseline/survival.svg)
+
+At 0.25 m/s, both configurations survived every 0.05 and 0.10 N·s lateral
+push. Across 20 deterministic push phases per impulse, survival fell as impulse
+increased. At 0.40 N·s, rollers survived 11/20 trials and walking survived 6/20.
+
+These are native headless MuJoCo results, not physical-robot results. Numerical
+parity with the browser's WebAssembly execution path has not yet been
+independently established. See the evidence READMEs for exact conditions and
+limitations.
+
 ## Status
 
-The configuration, experiment, metric, and result contracts are implemented.
-The next milestone is the headless MuJoCo/ONNX adapter for the official
-Microduck models and policies.
+The configuration, experiment, metric, result contracts, and headless
+MuJoCo/ONNX runner are implemented. The official public simulator snapshot is
+pinned by commit and fetched separately because its models and policies are
+large upstream assets.
 
 ## Design constraints
 
@@ -58,8 +84,30 @@ duckbench compare \
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev]'
+python -m pip install -e '.[dev,sim]'
 pytest
+
+duckbench fetch-official
+duckbench run \
+  --config configs/walking.example.yaml \
+  --speed 0.2 \
+  --duration 5 \
+  --warmup 1 \
+  --output results/walking-020
+
+duckbench compare \
+  --config-a configs/walking.example.yaml \
+  --config-b configs/roller.example.yaml \
+  --speeds 0.10,0.15,0.20,0.25 \
+  --output results/velocity-comparison
+
+duckbench push-sweep \
+  --config-a configs/walking.example.yaml \
+  --config-b configs/roller.example.yaml \
+  --speed 0.25 \
+  --impulses 0.05,0.10,0.20,0.30,0.40 \
+  --trials 5 \
+  --output results/push-comparison
 ```
 
 DuckBench is licensed under the MIT License.

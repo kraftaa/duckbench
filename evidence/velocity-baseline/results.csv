@@ -1,0 +1,9 @@
+trial_id,configuration,seed,commanded_speed_mps,average_speed_mps,velocity_rmse_mps,completed,survived,fall_time_s,push_impulse_ns,push_force_n,push_duration_s,push_body,push_point_m
+official-walking-v0.100-s0,official-walking,0,0.1,-1.1617581932977582e-05,0.10002160112801678,True,True,,,,,,
+official-walking-v0.150-s0,official-walking,0,0.15,0.0001754293866944022,0.1498276727638755,True,True,,,,,,
+official-walking-v0.200-s0,official-walking,0,0.2,0.0002329092086470856,0.19986860605389858,True,True,,,,,,
+official-walking-v0.250-s0,official-walking,0,0.25,0.11528896026115751,0.13580488246405406,True,True,,,,,,
+official-roller-v0.100-s0,official-roller,0,0.1,0.07225896887611115,0.03812902089155701,True,True,,,,,,
+official-roller-v0.150-s0,official-roller,0,0.15,0.10552057286953206,0.04803003866017614,True,True,,,,,,
+official-roller-v0.200-s0,official-roller,0,0.2,0.11521946886811807,0.08656059290830172,True,True,,,,,,
+official-roller-v0.250-s0,official-roller,0,0.25,0.6963450875836351,0.4657952448419351,True,True,,,,,,

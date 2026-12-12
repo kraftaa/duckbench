@@ -40,12 +40,15 @@ class TrialSpec:
     seed: int
     commanded_speed_mps: float
     duration_s: float
+    warmup_s: float = 0.0
     push: Push | None = None
     push_time_s: float | None = None
 
     def __post_init__(self) -> None:
         if self.duration_s <= 0:
             raise ValueError("duration_s must be positive")
+        if not 0 <= self.warmup_s < self.duration_s:
+            raise ValueError("warmup_s must be non-negative and shorter than duration_s")
         if (self.push is None) != (self.push_time_s is None):
             raise ValueError("push and push_time_s must be provided together")
         if self.push_time_s is not None and not 0 < self.push_time_s < self.duration_s:

@@ -1,0 +1,126 @@
+{
+  "duration_s": 6.0,
+  "experiment": "lateral-push-survival",
+  "impulses_ns": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "provenance": {
+    "official-roller": {
+      "decimation": 4,
+      "model_sha256": "c201a72ecbc4dd8e110c840cb79b1647aab59e6c76db7369a88c34a33307447e",
+      "mujoco": "3.11.0",
+      "numpy": "2.4.1",
+      "onnxruntime": "1.24.4",
+      "policy_hz": 50.0,
+      "policy_sha256": "cf05651d2708a2f9364212e86b866c97a70ace8131c492500105e8f28bf99afd",
+      "settle_s": 2.0,
+      "source_repository": "https://huggingface.co/spaces/pollen-robotics/microduck-simulator",
+      "source_revision": "a0d6bdcb515a73dbcae72ef6b5d281f18cf5da7d",
+      "timestep_s": 0.005
+    },
+    "official-walking": {
+      "decimation": 4,
+      "model_sha256": "7a6fdf437f5a80c7348ad801f43f906b997a834389cb70cca5e1e8517ba38044",
+      "mujoco": "3.11.0",
+      "numpy": "2.4.1",
+      "onnxruntime": "1.24.4",
+      "policy_hz": 50.0,
+      "policy_sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+      "settle_s": 2.0,
+      "source_repository": "https://huggingface.co/spaces/pollen-robotics/microduck-simulator",
+      "source_revision": "a0d6bdcb515a73dbcae72ef6b5d281f18cf5da7d",
+      "timestep_s": 0.005
+    }
+  },
+  "push_body": "trunk_base",
+  "push_direction_world": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "push_duration_s": 0.1,
+  "push_point_m": [
+    0.0,
+    0.0,
+    0.05
+  ],
+  "speed_mps": 0.25,
+  "survival": [
+    {
+      "configuration": "official-roller",
+      "push_impulse_ns": 0.05,
+      "survival_probability": 1.0,
+      "survivals": 20,
+      "trials": 20
+    },
+    {
+      "configuration": "official-roller",
+      "push_impulse_ns": 0.1,
+      "survival_probability": 1.0,
+      "survivals": 20,
+      "trials": 20
+    },
+    {
+      "configuration": "official-roller",
+      "push_impulse_ns": 0.2,
+      "survival_probability": 1.0,
+      "survivals": 20,
+      "trials": 20
+    },
+    {
+      "configuration": "official-roller",
+      "push_impulse_ns": 0.3,
+      "survival_probability": 0.7,
+      "survivals": 14,
+      "trials": 20
+    },
+    {
+      "configuration": "official-roller",
+      "push_impulse_ns": 0.4,
+      "survival_probability": 0.55,
+      "survivals": 11,
+      "trials": 20
+    },
+    {
+      "configuration": "official-walking",
+      "push_impulse_ns": 0.05,
+      "survival_probability": 1.0,
+      "survivals": 20,
+      "trials": 20
+    },
+    {
+      "configuration": "official-walking",
+      "push_impulse_ns": 0.1,
+      "survival_probability": 1.0,
+      "survivals": 20,
+      "trials": 20
+    },
+    {
+      "configuration": "official-walking",
+      "push_impulse_ns": 0.2,
+      "survival_probability": 0.9,
+      "survivals": 18,
+      "trials": 20
+    },
+    {
+      "configuration": "official-walking",
+      "push_impulse_ns": 0.3,
+      "survival_probability": 0.5,
+      "survivals": 10,
+      "trials": 20
+    },
+    {
+      "configuration": "official-walking",
+      "push_impulse_ns": 0.4,
+      "survival_probability": 0.3,
+      "survivals": 6,
+      "trials": 20
+    }
+  ],
+  "trials_per_impulse": 20,
+  "warmup_s": 1.0
+}

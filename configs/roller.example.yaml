@@ -1,12 +1,15 @@
 name: official-roller
-model: ../assets/robot_allcollisions_rollers.xml
-policy: ../assets/BEST_roller.onnx
+model: ../assets/upstream/microduck-simulator/app/public/robot/mjlab/robot_allcollisions_rollers.xml
+policy: ../assets/upstream/microduck-simulator/app/public/policies/BEST_roller.onnx
 observation_schema: microduck-61d
+source_repository: https://huggingface.co/spaces/pollen-robotics/microduck-simulator
+source_revision: a0d6bdcb515a73dbcae72ef6b5d281f18cf5da7d
 command_limits:
   forward_min_mps: -0.5
   forward_max_mps: 0.6
 fall_thresholds:
-  min_body_height_m: 0.12
+  min_body_height_m: 0.02
   min_upright_z: 0.5
-timestep_s: 0.002
+timestep_s: 0.005
 policy_hz: 50
+settle_s: 2.0

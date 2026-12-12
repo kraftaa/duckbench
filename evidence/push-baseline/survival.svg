@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+<rect width="100%" height="100%" fill="#101317"/>
+<text x="45" y="32" fill="#f4f6f8" font-family="sans-serif" font-size="22" font-weight="700">Microduck lateral-push survival</text>
+<line x1="90" y1="475.0" x2="865" y2="475.0" stroke="#29313a"/>
+<text x="78" y="480.0" text-anchor="end" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.0</text>
+<text x="90.0" y="500" text-anchor="middle" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.00</text>
+<line x1="90" y1="391.0" x2="865" y2="391.0" stroke="#29313a"/>
+<text x="78" y="396.0" text-anchor="end" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.2</text>
+<text x="245.0" y="500" text-anchor="middle" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.09</text>
+<line x1="90" y1="307.0" x2="865" y2="307.0" stroke="#29313a"/>
+<text x="78" y="312.0" text-anchor="end" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.4</text>
+<text x="400.0" y="500" text-anchor="middle" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.17</text>
+<line x1="90" y1="223.0" x2="865" y2="223.0" stroke="#29313a"/>
+<text x="78" y="228.0" text-anchor="end" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.6</text>
+<text x="555.0" y="500" text-anchor="middle" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.26</text>
+<line x1="90" y1="139.0" x2="865" y2="139.0" stroke="#29313a"/>
+<text x="78" y="144.0" text-anchor="end" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.8</text>
+<text x="710.0" y="500" text-anchor="middle" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.35</text>
+<line x1="90" y1="55.0" x2="865" y2="55.0" stroke="#29313a"/>
+<text x="78" y="60.0" text-anchor="end" fill="#aeb8c2" font-family="sans-serif" font-size="13">1.0</text>
+<text x="865.0" y="500" text-anchor="middle" fill="#aeb8c2" font-family="sans-serif" font-size="13">0.43</text>
+<text x="477.5" y="532" text-anchor="middle" fill="#d8dee4" font-family="sans-serif" font-size="15">Lateral impulse (N·s)</text>
+<text x="24" y="265.0" text-anchor="middle" fill="#d8dee4" font-family="sans-serif" font-size="15" transform="rotate(-90 24 265.0)">Survival probability</text>
+<polyline points="179.7,55.0 269.4,55.0 448.8,55.0 628.2,181.0 807.6,244.0" fill="none" stroke="#f2c612" stroke-width="3"/>
+<circle cx="179.7" cy="55.0" r="5" fill="#f2c612"/>
+<circle cx="269.4" cy="55.0" r="5" fill="#f2c612"/>
+<circle cx="448.8" cy="55.0" r="5" fill="#f2c612"/>
+<circle cx="628.2" cy="181.0" r="5" fill="#f2c612"/>
+<circle cx="807.6" cy="244.0" r="5" fill="#f2c612"/>
+<line x1="105" y1="502" x2="133" y2="502" stroke="#f2c612" stroke-width="4"/>
+<text x="143" y="507" fill="#e9edf1" font-family="sans-serif" font-size="14">official-roller</text>
+<polyline points="179.7,55.0 269.4,55.0 448.8,97.0 628.2,265.0 807.6,349.0" fill="none" stroke="#23a6d5" stroke-width="3"/>
+<circle cx="179.7" cy="55.0" r="5" fill="#23a6d5"/>
+<circle cx="269.4" cy="55.0" r="5" fill="#23a6d5"/>
+<circle cx="448.8" cy="97.0" r="5" fill="#23a6d5"/>
+<circle cx="628.2" cy="265.0" r="5" fill="#23a6d5"/>
+<circle cx="807.6" cy="349.0" r="5" fill="#23a6d5"/>
+<line x1="365" y1="502" x2="393" y2="502" stroke="#23a6d5" stroke-width="4"/>
+<text x="403" y="507" fill="#e9edf1" font-family="sans-serif" font-size="14">official-walking</text>
+</svg>

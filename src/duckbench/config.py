@@ -46,6 +46,9 @@ class LocomotionConfig:
     fall_thresholds: FallThresholds
     timestep_s: float
     policy_hz: float
+    settle_s: float = 2.0
+    source_repository: str | None = None
+    source_revision: str | None = None
 
     def __post_init__(self) -> None:
         if not self.name.strip():
@@ -56,6 +59,8 @@ class LocomotionConfig:
             raise ConfigurationError("timestep_s must be positive")
         if self.policy_hz <= 0:
             raise ConfigurationError("policy_hz must be positive")
+        if self.settle_s < 0:
+            raise ConfigurationError("settle_s must be non-negative")
         ratio = (1 / self.policy_hz) / self.timestep_s
         if abs(ratio - round(ratio)) > 1e-9:
             raise ConfigurationError(
@@ -121,6 +126,11 @@ def load_config(path: str | Path, *, require_assets: bool = True) -> LocomotionC
         ),
         timestep_s=float(required(raw, "timestep_s")),
         policy_hz=float(required(raw, "policy_hz")),
+        settle_s=float(raw.get("settle_s", 2.0)),
+        source_repository=(
+            str(raw["source_repository"]) if raw.get("source_repository") else None
+        ),
+        source_revision=(str(raw["source_revision"]) if raw.get("source_revision") else None),
     )
     if require_assets:
         config.validate_assets()
