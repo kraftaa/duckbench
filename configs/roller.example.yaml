@@ -1,0 +1,12 @@
+name: official-roller
+model: ../assets/robot_allcollisions_rollers.xml
+policy: ../assets/BEST_roller.onnx
+observation_schema: microduck-61d
+command_limits:
+  forward_min_mps: -0.5
+  forward_max_mps: 0.6
+fall_thresholds:
+  min_body_height_m: 0.12
+  min_upright_z: 0.5
+timestep_s: 0.002
+policy_hz: 50

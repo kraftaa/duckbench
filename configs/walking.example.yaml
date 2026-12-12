@@ -1,0 +1,12 @@
+name: official-walking
+model: ../assets/robot_allcollisions.xml
+policy: ../assets/BEST_alpha_walking.onnx
+observation_schema: microduck-61d
+command_limits:
+  forward_min_mps: -0.3
+  forward_max_mps: 0.3
+fall_thresholds:
+  min_body_height_m: 0.12
+  min_upright_z: 0.5
+timestep_s: 0.002
+policy_hz: 50
