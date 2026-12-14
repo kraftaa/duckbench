@@ -6,6 +6,7 @@ import argparse
 from dataclasses import asdict
 import json
 from pathlib import Path
+import tempfile
 
 from duckbench import __version__
 from duckbench.config import ConfigurationError, load_config
@@ -61,6 +62,13 @@ def build_parser() -> argparse.ArgumentParser:
     push.add_argument("--push-time", type=float, default=2.0)
     push.add_argument("--push-duration", type=float, default=0.1)
     push.add_argument("--output", default="results/push-comparison")
+    video = commands.add_parser("render-video", help="render a split-screen comparison MP4")
+    video.add_argument("--config-a", required=True)
+    video.add_argument("--config-b", required=True)
+    video.add_argument("--speed", type=float, default=0.25)
+    video.add_argument("--duration", type=float, default=5.0)
+    video.add_argument("--output", default="results/walk-vs-roll.mp4")
+    video.add_argument("--poster", default=None)
     return parser
 
 
@@ -248,6 +256,63 @@ def main(argv: list[str] | None = None) -> int:
             },
         )
         print(json.dumps(aggregate, indent=2, sort_keys=True))
+        return 0
+    if args.command == "render-video":
+        from duckbench.video import (
+            VideoSettings,
+            combine_side_by_side,
+            extract_poster,
+            render_trial,
+        )
+
+        config_a = load_config(args.config_a)
+        config_b = load_config(args.config_b)
+        settings = VideoSettings()
+        output = Path(args.output)
+        with tempfile.TemporaryDirectory(prefix="duckbench-video-") as temp_dir:
+            temp = Path(temp_dir)
+            left = temp / "left.mp4"
+            right = temp / "right.mp4"
+            first = render_trial(
+                config_a,
+                TrialSpec(
+                    trial_id=f"{config_a.name}-video",
+                    seed=0,
+                    commanded_speed_mps=args.speed,
+                    duration_s=args.duration,
+                ),
+                left,
+                label=config_a.name,
+                settings=settings,
+            )
+            second = render_trial(
+                config_b,
+                TrialSpec(
+                    trial_id=f"{config_b.name}-video",
+                    seed=0,
+                    commanded_speed_mps=args.speed,
+                    duration_s=args.duration,
+                ),
+                right,
+                label=config_b.name,
+                settings=settings,
+            )
+            combine_side_by_side(left, right, output)
+        poster = Path(args.poster) if args.poster else output.with_suffix(".png")
+        extract_poster(output, poster, at_s=min(2.5, args.duration / 2))
+        summary = {
+            "output": str(output),
+            "poster": str(poster),
+            "speed_mps": args.speed,
+            "duration_s": args.duration,
+            "fps": settings.fps,
+            "left": asdict(first.result),
+            "right": asdict(second.result),
+            "left_provenance": first.provenance,
+            "right_provenance": second.provenance,
+        }
+        write_summary(output.with_suffix(".json"), summary)
+        print(json.dumps(summary, indent=2, sort_keys=True))
         return 0
     return 2
 

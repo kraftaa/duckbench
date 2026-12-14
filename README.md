@@ -37,6 +37,15 @@ parity with the browser's WebAssembly execution path has not yet been
 independently established. See the evidence READMEs for exact conditions and
 limitations.
 
+### Split-screen simulation
+
+[![Walking versus roller simulation](evidence/video-baseline/walk-vs-roll.png)](evidence/video-baseline/walk-vs-roll.mp4)
+
+The linked 2.5-second MP4 renders both official configurations at the same
+0.25 m/s command using a shared fixed camera and visual-only half-metre track
+markers. It is generated from the same benchmark runner and policies as the
+CSV evidence, not from a separate animation.
+
 ## Status
 
 The configuration, experiment, metric, result contracts, and headless
@@ -84,7 +93,7 @@ duckbench compare \
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev,sim]'
+python -m pip install -e '.[dev,sim,video]'
 pytest
 
 duckbench fetch-official
@@ -108,6 +117,13 @@ duckbench push-sweep \
   --impulses 0.05,0.10,0.20,0.30,0.40 \
   --trials 5 \
   --output results/push-comparison
+
+duckbench render-video \
+  --config-a configs/walking.example.yaml \
+  --config-b configs/roller.example.yaml \
+  --speed 0.25 \
+  --duration 2.5 \
+  --output results/walk-vs-roll.mp4
 ```
 
 DuckBench is licensed under the MIT License.

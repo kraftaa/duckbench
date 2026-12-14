@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass
 from importlib.metadata import version
 from pathlib import Path
 import tempfile
+from typing import Any, Callable
 import xml.etree.ElementTree as ET
 
 from duckbench.config import LocomotionConfig
@@ -60,6 +61,9 @@ class SimulationRun:
     result: TrialResult
     samples: list[dict[str, object]]
     provenance: dict[str, object]
+
+
+FrameCallback = Callable[[Any, Any, float], None]
 
 
 def runtime_versions() -> dict[str, str]:
@@ -136,10 +140,31 @@ class MicroduckRunner:
                 "size": "0 0 0.05",
                 "pos": "0 0 0",
                 "friction": "1 0.005 0.0001",
-                "rgba": "0.2 0.2 0.2 1",
+                "rgba": "0.24 0.27 0.31 1",
             },
         )
         worldbody.insert(0, floor)
+        # Visual-only half-metre markers make fixed-camera velocity videos
+        # legible without changing contacts or dynamics.
+        for index, marker_x in enumerate(
+            (-0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5)
+        ):
+            worldbody.insert(
+                1 + index,
+                ET.Element(
+                    "geom",
+                    {
+                        "name": f"duckbench_marker_{index}",
+                        "type": "box",
+                        "pos": f"{marker_x} 0 0.001",
+                        "size": "0.008 1.6 0.001",
+                        "contype": "0",
+                        "conaffinity": "0",
+                        "group": "2",
+                        "rgba": "0.72 0.76 0.80 0.65",
+                    },
+                ),
+            )
         with tempfile.NamedTemporaryFile(
             mode="wb", suffix=".xml", dir=model_path.parent, delete=False
         ) as handle:
@@ -229,7 +254,9 @@ class MicroduckRunner:
         self.data.xfrc_applied[body_id, 3:] = torque
         return True
 
-    def run(self, spec: TrialSpec) -> SimulationRun:
+    def run(
+        self, spec: TrialSpec, *, frame_callback: FrameCallback | None = None
+    ) -> SimulationRun:
         if not (
             self.config.command_limits.forward_min_mps
             <= spec.commanded_speed_mps
@@ -295,6 +322,8 @@ class MicroduckRunner:
                     "y_m": float(self.data.qpos[self.free_qpos_adr + 1]),
                 }
             )
+            if frame_callback is not None:
+                frame_callback(self.model, self.data, float(self.data.time) - trial_start_s)
             if fallen:
                 fall_time_s = float(self.data.time) - trial_start_s
                 break
