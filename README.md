@@ -39,12 +39,12 @@ limitations.
 
 ### Split-screen simulation
 
-[![Walking versus roller simulation](evidence/video-baseline/walk-vs-roll.png)](evidence/video-baseline/walk-vs-roll.mp4)
-
-The linked 2.5-second MP4 renders both official configurations at the same
-0.25 m/s command using a shared fixed camera and visual-only half-metre track
-markers. It is generated from the same benchmark runner and policies as the
-CSV evidence, not from a separate animation.
+`duckbench render-video` produces a local split-screen MP4 and poster showing
+both official configurations at the same command. It uses a shared fixed
+camera and visual-only half-metre track markers. The media is generated from
+the same benchmark runner and policies as the CSV evidence, not from a
+separate animation. Generated MP4 and poster files are intentionally ignored
+by Git; attach them directly to LinkedIn or another publishing platform.
 
 ## Status
 

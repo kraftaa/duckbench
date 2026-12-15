@@ -6,3 +6,9 @@ dist/
 build/
 results/
 assets/
+
+# Generated media stays local; publish it directly to the target platform.
+*.mp4
+*.mov
+*.webm
+evidence/video-baseline/*.png

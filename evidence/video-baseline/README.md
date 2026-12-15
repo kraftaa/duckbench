@@ -16,9 +16,11 @@ Microduck walking and roller configurations.
 
 ## Files
 
-- `walk-vs-roll.mp4`: split-screen comparison
-- `walk-vs-roll.png`: poster frame
 - `walk-vs-roll.json`: trial results, asset hashes, and runtime provenance
+
+Running `duckbench render-video` also creates a local split-screen MP4 and PNG
+poster. Those generated media files are intentionally ignored by Git and
+should be uploaded directly to the target publishing platform.
 
 The video demonstrates native simulation behavior only. It does not establish
 physical-robot performance or numerical parity with the official browser's
